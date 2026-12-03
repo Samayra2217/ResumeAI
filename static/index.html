@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI - Smart Resume Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">✦ ResumeAI</div>
+
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Features</a>
+            <a href="#">How It Works</a>
+            <a href="#">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-tag">
+            ✨ AI-Powered Resume Intelligence
+        </div>
+
+        <h1>
+            Your Resume,<br>
+            <span>Reimagined with AI.</span>
+        </h1>
+
+        <p>
+            Discover your resume's true potential.
+            Get instant AI-powered insights, improve your ATS score,
+            and move one step closer to your dream job.
+        </p>
+
+    </section>
+    <!-- Resume Analysis Results -->
+<section class="results-section" id="resultsSection" style="display: none;">
+
+    <div class="section-heading">
+        <span class="section-tag">YOUR RESULTS</span>
+        <h2>Your Resume Analysis</h2>
+        <p>Here is the extracted information from your resume.</p>
+    </div>
+<div class="ats-score-card">
+    <h3>ATS Compatibility Score</h3>
+    <div class="score-number">
+        <span id="atsScore">0</span><span>/100</span>
+    </div>
+    <div class="ats-checklist-card">
+    <h3>ATS Compatibility Checklist</h3>
+    <div id="atsChecklist"></div>
+</div>
+<!-- Skills Analysis -->
+<div class="skills-card">
+    <h3>Skills & Keywords Analysis</h3>
+
+    <div class="skills-group">
+        <h4>✓ Skills Found</h4>
+        <div id="foundSkills" class="skills-list"></div>
+    </div>
+
+    <div class="skills-group">
+        <h4>＋ Suggested Skills to Add</h4>
+        <div id="missingSkills" class="skills-list"></div>
+    </div>
+</div>
+<!-- Job Match Results -->
+<div class="job-match-card">
+    <h3>🎯 Job Description Match</h3>
+
+    <div class="match-percentage">
+        <span id="matchPercentage">0</span>%
+    </div>
+
+    <div class="job-skills-group">
+        <h4>✓ Matching Skills</h4>
+        <div id="matchedJobSkills"></div>
+    </div>
+
+    <div class="job-skills-group">
+        <h4>＋ Skills to Improve</h4>
+        <div id="missingJobSkills"></div>
+    </div>
+</div>
+<!-- Resume Strengths -->
+<div class="strengths-card">
+    <h3>💪 Your Resume Strengths</h3>
+    <div id="strengthsList"></div>
+</div>
+
+<!-- Download Analysis Report -->
+<div class="report-card">
+    <h3>📄 Your Resume Analysis Report</h3>
+    <p>Download your complete resume analysis as a PDF.</p>
+
+    <button class="primary-btn" id="downloadReportBtn">
+        Download Analysis Report ↓
+    </button>
+</div>
+
+<!-- Resume Improvement Suggestions -->
+<div class="suggestions-card">
+    <h3>💡 Resume Improvement Suggestions</h3>
+    <div id="suggestionsList"></div>
+</div>
+<!-- Career Recommendations -->
+<div class="career-card">
+    <h3>🚀 Recommended Career Paths</h3>
+    <p>Explore job roles that match your current skills.</p>
+    <div id="careerRecommendations"></div>
+</div>
+    <p id="scoreMessage">Your resume score will appear here.</p>
+</div>
+    <div class="results-card">
+        <h3>Extracted Resume Text</h3>
+        <pre id="extractedText"></pre>
+    </div>
+<!-- My Learning List -->
+<div class="learning-card">
+    <h3>📚 My Learning List</h3>
+    <p>Save skills you want to learn and track your progress.</p>
+
+    <div id="learningList">
+        <p class="empty-learning">
+            No skills added yet. Add skills from your analysis!
+        </p>
+    </div>
+    <button class="primary-btn" id="downloadResumeBtn">
+    Download Updated Resume PDF ↓
+</button>
+</div>
+</section>
+        <div class="job-description-box">
+    <label for="jobDescription">Paste Job Description</label>
+    <textarea
+        id="jobDescription"
+        placeholder="Paste the job description here..."
+        rows="6"
+    ></textarea>
+        </div>
+        <div class="hero-buttons">
+           <button class="primary-btn" id="analyzeBtn">
+    Analyze My Resume →
+</button>
+            <button class="secondary-btn">Explore Features</button>
+        </div>
+
+        <!-- Resume Upload Card -->
+        <div class="upload-card">
+            <div class="upload-icon">📄</div>
+
+            <h2>Drop your resume here</h2>
+
+            <p>Upload your PDF or DOCX resume and let AI do the magic.</p>
+
+           <input type="file" id="resumeFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" hidden>
+
+<button class="upload-btn" onclick="document.getElementById('resumeFile').click()">
+    Browse Files
+</button>
+
+            <span class="file-info" id="fileName">
+    Supported formats: PDF, DOCX · Max 5 MB
+</span>
+        </div>
+
+<!-- Features Section -->
+<section class="features">
+
+    <div class="section-heading">
+        <span>WHAT MAKES US SPECIAL</span>
+        <h2>Everything you need to stand out.</h2>
+        <p>Smart tools to help you create a stronger resume.</p>
+    </div>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>ATS Score Checker</h3>
+            <p>Discover how well your resume performs with applicant tracking systems.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h3>AI Resume Insights</h3>
+            <p>Get intelligent feedback and personalized suggestions to improve your resume.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Skills & Keywords</h3>
+            <p>Find missing skills and important keywords to strengthen your profile.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+
+    <div class="section-heading">
+        <span>SIMPLE & SMART</span>
+        <h2>How ResumeAI works</h2>
+        <p>Three simple steps to a stronger resume.</p>
+    </div>
+
+    <div class="steps-container">
+
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Upload Your Resume</h3>
+            <p>Upload your existing resume in PDF or DOCX format.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>AI Analyzes It</h3>
+            <p>Our analyzer checks your skills, keywords and ATS compatibility.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Get Smart Insights</h3>
+            <p>Receive your score and actionable suggestions to improve.</p>
+        </div>
+
+    </div>
+</section>
+
+</body>
+
+<script>
+    const resumeInput = document.getElementById("resumeFile");
+    const jobDescription = document.getElementById("jobDescription");
+    const fileName = document.getElementById("fileName");
+
+    resumeInput.addEventListener("change", function () {
+        if (resumeInput.files.length > 0) {
+            fileName.textContent = "Selected: " + resumeInput.files[0].name;
+        }
+    });
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const downloadReportBtn =
+      document.getElementById("downloadReportBtn");
+
+    let latestAnalysisResult = null;
+    const resultsSection = document.getElementById("resultsSection");
+    const atsScore = document.getElementById("atsScore");
+    const atsChecklist = document.getElementById("atsChecklist");
+    const foundSkills = document.getElementById("foundSkills");
+    const missingSkills = document.getElementById("missingSkills");
+    const suggestionsList = document.getElementById("suggestionsList");
+    const careerRecommendations =
+    document.getElementById("careerRecommendations");
+    const strengthsList = document.getElementById("strengthsList");
+    const matchPercentage = document.getElementById("matchPercentage");
+    const matchedJobSkills = document.getElementById("matchedJobSkills");
+    const missingJobSkills = document.getElementById("missingJobSkills");
+    const scoreMessage = document.getElementById("scoreMessage");
+    const extractedText = document.getElementById("extractedText");
+    const downloadResumeBtn = document.getElementById("downloadResumeBtn");
+    const learningList = document.getElementById("learningList");
+let savedSkills = [];
+let currentResumeId = null;
+let selectedResumeSkills = [];
+
+function addSkillToResume(skill) {
+    if (selectedResumeSkills.includes(skill)) {
+        alert("This skill is already selected!");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Do you genuinely have this skill and want to add it to your resume?"
+    );
+
+    if (!confirmed) return;
+
+    selectedResumeSkills.push(skill);
+
+    alert(skill + " added to your updated resume!");
+}
+
+function addToLearningList(skill) {
+    if (savedSkills.includes(skill)) {
+        alert("This skill is already in your learning list!");
+        return;
+    }
+
+    savedSkills.push(skill);
+    renderLearningList();
+}
+
+function renderLearningList() {
+    learningList.innerHTML = "";
+
+    if (savedSkills.length === 0) {
+        learningList.innerHTML =
+            '<p class="empty-learning">No skills added yet.</p>';
+        return;
+    }
+
+    savedSkills.forEach(function(skill) {
+        const item = document.createElement("div");
+        item.className = "learning-item";
+        item.textContent = "📘 " + skill + " ";
+
+        const button = document.createElement("button");
+        button.textContent = "Remove";
+        button.onclick = function() {
+            savedSkills = savedSkills.filter(function(savedSkill) {
+                return savedSkill !== skill;
+            });
+            renderLearningList();
+        };
+
+        item.appendChild(button);
+        learningList.appendChild(item);
+    });
+}    
+
+downloadResumeBtn.addEventListener("click", async function() {
+    const resumeText = extractedText.textContent;
+
+    if (!resumeText.trim()) {
+        alert("Please analyze your resume first!");
+        return;
+    }
+
+    if (selectedResumeSkills.length === 0) {
+        alert("Please add at least one skill to your updated resume!");
+        return;
+    }
+
+    if (!currentResumeId) {
+    alert("Please upload and analyze a PDF resume first!");
+    return;
+}
+
+    downloadResumeBtn.disabled = true;
+    downloadResumeBtn.textContent = "Generating PDF...";
+
+    try {
+        const response = await fetch("/generate-resume", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                resume_id: currentResumeId,
+                selected_skills: selectedResumeSkills
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to generate PDF.");
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Updated_Resume.pdf";
+        link.click();
+
+        URL.revokeObjectURL(url);
+
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        downloadResumeBtn.disabled = false;
+        downloadResumeBtn.textContent = "Download Updated Resume PDF ↓";
+    }
+});
+
+analyzeBtn.addEventListener("click", async function () {
+    if (resumeInput.files.length === 0) {
+        alert("Please upload your resume first!");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("resume", resumeInput.files[0]);
+    formData.append("job_description", jobDescription.value);
+
+    analyzeBtn.textContent = "Analyzing...";
+    analyzeBtn.disabled = true;
+
+    try {
+        const response = await fetch("/analyze", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.detail || "Analysis failed.");
+          }
+
+        currentResumeId = result.resume_id;
+        latestAnalysisResult = result;
+
+         if (!currentResumeId) {
+          throw new Error("Resume ID was not received from the server. Please upload your PDF again.");
+         }
+       resultsSection.style.display = "block";
+downloadReportBtn.addEventListener("click", async function () {
+
+    if (!latestAnalysisResult) {
+        alert("Please analyze your resume first!");
+        return;
+    }
+
+    downloadReportBtn.disabled = true;
+    downloadReportBtn.textContent = "Generating Report...";
+
+    try {
+        const response = await fetch("/generate-report", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(latestAnalysisResult)
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to generate report.");
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "ResumeAI_Analysis_Report.pdf";
+        link.click();
+
+        URL.revokeObjectURL(url);
+
+    } catch (error) {
+        alert(error.message);
+
+    } finally {
+        downloadReportBtn.disabled = false;
+        downloadReportBtn.textContent = "Download Analysis Report ↓";
+    }
+});       
+extractedText.textContent = result.extracted_text;
+atsScore.textContent = result.ats_score;
+foundSkills.innerHTML = "";
+missingSkills.innerHTML = "";
+suggestionsList.innerHTML = "";
+strengthsList.innerHTML = "";
+careerRecommendations.innerHTML = "";
+
+if (result.career_recommendations &&
+    result.career_recommendations.length > 0) {
+
+    result.career_recommendations.forEach(function(career) {
+        const card = document.createElement("div");
+        card.className = "career-item";
+
+        card.innerHTML = `
+    <h4>🚀 ${career.job_role}</h4>
+
+    <div class="career-match">
+        <div class="match-info">
+            <span>Skill Match</span>
+            <strong>${career.match_percentage}%</strong>
+        </div>
+
+        <div class="match-bar">
+            <div class="match-fill"
+                 style="width: ${career.match_percentage}%">
+            </div>
+        </div>
+    </div>
+
+    <div class="career-skills">
+        <p><strong>✓ Your Skills</strong></p>
+        <p>${career.matched_skills.join(", ")}</p>
+
+        <p><strong>📚 Skills to Learn</strong></p>
+        <p>${career.skills_to_learn.join(", ") || "No additional skills suggested!"}</p>
+    </div>
+`;
+
+        careerRecommendations.appendChild(card);
+    });
+
+} else {
+    careerRecommendations.innerHTML =
+        "<p>No career matches found. Add more skills to your resume!</p>";
+}
+matchedJobSkills.innerHTML = "";
+missingJobSkills.innerHTML = "";
+
+result.found_skills.forEach(function(skill) {
+    const tag = document.createElement("span");
+    tag.className = "skill-tag found";
+    tag.textContent = skill;
+    foundSkills.appendChild(tag);
+});
+result.missing_skills.forEach(function(skill) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "skill-action";
+
+    const tag = document.createElement("span");
+    tag.className = "skill-tag missing";
+    tag.textContent = skill;
+
+    const button = document.createElement("button");
+    button.className = "add-skill-btn";
+    button.textContent = "+ Add";
+    
+    button.onclick = function() {
+        addToLearningList(skill);
+    };
+const resumeButton = document.createElement("button");
+resumeButton.className = "add-skill-btn";
+resumeButton.textContent = "+ Add to Resume";
+
+resumeButton.onclick = function() {
+    addSkillToResume(skill);
+};
+
+wrapper.appendChild(resumeButton);
+    wrapper.appendChild(tag);
+    wrapper.appendChild(button);
+    missingSkills.appendChild(wrapper);
+});
+result.suggestions.forEach(function(suggestion) {
+    const item = document.createElement("div");
+    item.className = "suggestion-item";
+    item.textContent = "💡 " + suggestion;
+    suggestionsList.appendChild(item);
+});
+result.strengths.forEach(function(strength) {
+    const item = document.createElement("div");
+    item.className = "strength-item";
+    item.textContent = "✓ " + strength;
+    strengthsList.appendChild(item);
+});
+matchPercentage.textContent = result.job_match_percentage;
+result.matched_skills.forEach(function(skill) {
+    const item = document.createElement("span");
+    item.className = "skill-tag found";
+    item.textContent = skill;
+    matchedJobSkills.appendChild(item);
+});
+result.missing_job_skills.forEach(function(skill) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "skill-action";
+
+    const tag = document.createElement("span");
+    tag.className = "skill-tag missing";
+    tag.textContent = skill;
+
+    const button = document.createElement("button");
+    button.className = "add-skill-btn";
+    button.textContent = "+ Add";
+
+    button.onclick = function() {
+        addToLearningList(skill);
+    };
+
+    wrapper.appendChild(tag);
+
+const resumeButton = document.createElement("button");
+resumeButton.className = "add-skill-btn";
+resumeButton.textContent = "+ Add to Resume";
+
+resumeButton.onclick = function() {
+    addSkillToResume(skill);
+};
+
+wrapper.appendChild(resumeButton);
+wrapper.appendChild(button);
+    missingJobSkills.appendChild(wrapper);
+});
+atsChecklist.innerHTML = "";
+
+for (const [name, passed] of Object.entries(result.checks)) {
+    const item = document.createElement("div");
+    item.className = "checklist-item";
+
+    item.innerHTML = `
+        <span>${name}</span>
+        <strong>${passed ? "✓ Passed" : "✗ Missing"}</strong>
+    `;
+
+    atsChecklist.appendChild(item);
+}
+scoreMessage.textContent =
+    result.ats_score >= 80
+        ? "Excellent! Your resume meets many ATS criteria."
+        : result.ats_score >= 60
+        ? "Good start! Your resume has room for improvement."
+        : "Your resume needs some improvements.";
+resultsSection.scrollIntoView({
+    behavior: "smooth"
+});
+
+    } catch (error) {
+        alert(error.message);
+
+    } finally {
+        analyzeBtn.textContent = "Analyze My Resume →";
+        analyzeBtn.disabled = false;
+    }
+});
+</script>
+
+</html>

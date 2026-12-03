@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+uploaded_resumes/
+generated_resumes/
+.env
+.DS_Store
