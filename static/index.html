@@ -397,7 +397,7 @@ analyzeBtn.addEventListener("click", async function () {
     analyzeBtn.disabled = true;
 
     try {
-        const response = await fetch("/analyze", {
+        const response = await fetch("https://resumeai-backend-4jr5.onrender.com/analyze", {
             method: "POST",
             body: formData
         });
@@ -426,8 +426,8 @@ downloadReportBtn.addEventListener("click", async function () {
     downloadReportBtn.textContent = "Generating Report...";
 
     try {
-        const response = await fetch("/generate-report", {
-            method: "POST",
+       const response = await fetch("https://resumeai-backend-4jr5.onrender.com/generate-report", {
+        method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
