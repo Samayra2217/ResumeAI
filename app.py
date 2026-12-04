@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI, UploadFile, File, HTTPException, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -17,7 +16,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 from reportlab.lib.units import inch
 from fastapi.responses import StreamingResponse
-
+from starlette.concurrency import run_in_threadpool
 
 # Tesseract OCR location
 if os.name == "nt":
@@ -339,14 +338,31 @@ async def analyze_resume(
         resume_text = ""
 
         if file_extension == ".pdf":
-            pdf = PdfReader(io.BytesIO(file_content))
+            def extract_pdf_text():
+                pdf = PdfReader(io.BytesIO(file_content))
+                return "".join(
+                    page.extract_text() or ""
+                    for page in pdf.pages
+                )
 
-            for page in pdf.pages:
-                resume_text += page.extract_text() or ""
+            resume_text = await run_in_threadpool(extract_pdf_text)
 
         else:
-            with Image.open(io.BytesIO(file_content)) as image:
-                resume_text = pytesseract.image_to_string(image)
+             def extract_image_text():
+                 with Image.open(io.BytesIO(file_content)) as image:
+                    # Reduce large image dimensions
+                    image.thumbnail((1800, 1800))
+
+                    # Convert image to grayscale for OCR
+                    processed_image = image.convert("L")
+
+                    return pytesseract.image_to_string(
+                         processed_image,
+                         config="--psm 6",
+                        timeout=30
+                 )
+
+             resume_text = await run_in_threadpool(extract_image_text)
 
     except Exception as exc:
         if os.path.exists(original_file_path):
@@ -366,12 +382,31 @@ async def analyze_resume(
             detail="No readable text found. Please upload a clearer resume."
         )
 
-    ats_result = calculate_ats_score(resume_text)
-    skills_result = find_resume_skills(resume_text)
-    suggestions = generate_suggestions(resume_text)
-    strengths = analyze_resume_strengths(resume_text)
-    job_match = match_job_description(resume_text, job_description)
-    career_recommendations = recommend_careers(resume_text)
+    def analyze_resume_text():
+        ats_result = calculate_ats_score(resume_text)
+        skills_result = find_resume_skills(resume_text)
+        suggestions = generate_suggestions(resume_text)
+        strengths = analyze_resume_strengths(resume_text)
+        job_match = match_job_description(resume_text, job_description)
+        career_recommendations = recommend_careers(resume_text)
+
+        return (
+            ats_result,
+            skills_result,
+            suggestions,
+            strengths,
+            job_match,
+            career_recommendations
+        )
+
+    (
+        ats_result,
+        skills_result,
+        suggestions,
+        strengths,
+        job_match,
+        career_recommendations
+    ) = await run_in_threadpool(analyze_resume_text)
 
     print(
         "DEBUG:",
