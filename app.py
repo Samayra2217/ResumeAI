@@ -351,7 +351,7 @@ async def analyze_resume(
              def extract_image_text():
                  with Image.open(io.BytesIO(file_content)) as image:
                     # Reduce large image dimensions
-                    image.thumbnail((1800, 1800))
+                    image.thumbnail((1000, 1000))
 
                     # Convert image to grayscale for OCR
                     processed_image = image.convert("L")
@@ -359,7 +359,7 @@ async def analyze_resume(
                     return pytesseract.image_to_string(
                          processed_image,
                          config="--psm 6",
-                        timeout=30
+                        timeout=60
                  )
 
              resume_text = await run_in_threadpool(extract_image_text)
