@@ -365,6 +365,7 @@ async def analyze_resume(
              resume_text = await run_in_threadpool(extract_image_text)
 
     except Exception as exc:
+        print("FILE PROCESSING ERROR:", repr(exc), flush=True)
         if os.path.exists(original_file_path):
             os.remove(original_file_path)
 
