@@ -294,6 +294,14 @@ def home():
     return FileResponse("static/index.html")
 
 
+@app.get("/style.css")
+def get_stylesheet():
+    return FileResponse(
+        "static/style.css",
+        media_type="text/css"
+    )
+
+
 # Upload and Analyze Resume
 @app.post("/analyze")
 async def analyze_resume(
@@ -500,7 +508,7 @@ async def analyze_resume_text_endpoint(data: dict):
         "missing_job_skills": job_match["missing_skills"],
         "career_recommendations": career_recommendations
     }
-    
+
 # Generate Updated Resume PDF
 @app.post("/generate-resume")
 async def generate_updated_resume(data: dict):
