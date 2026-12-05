@@ -435,7 +435,72 @@ async def analyze_resume(
         "career_recommendations": career_recommendations
     }
 
+# Analyze text extracted by browser-based OCR
+@app.post("/analyze-text")
+async def analyze_resume_text_endpoint(data: dict):
 
+    resume_text = data.get("extracted_text", "")
+    job_description = data.get("job_description", "")
+
+    if not isinstance(resume_text, str) or not resume_text.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="No readable resume text received."
+        )
+
+    if not isinstance(job_description, str):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid job description."
+        )
+
+    def perform_analysis():
+        ats_result = calculate_ats_score(resume_text)
+        skills_result = find_resume_skills(resume_text)
+        suggestions = generate_suggestions(resume_text)
+        strengths = analyze_resume_strengths(resume_text)
+        job_match = match_job_description(
+            resume_text, job_description
+        )
+        career_recommendations = recommend_careers(resume_text)
+
+        return (
+            ats_result,
+            skills_result,
+            suggestions,
+            strengths,
+            job_match,
+            career_recommendations
+        )
+
+    (
+        ats_result,
+        skills_result,
+        suggestions,
+        strengths,
+        job_match,
+        career_recommendations
+    ) = await run_in_threadpool(perform_analysis)
+
+    return {
+        "message": "Resume analyzed successfully!",
+        "filename": "Browser OCR Resume",
+        "resume_id": str(uuid.uuid4()),
+        "extracted_text": resume_text,
+        "ats_score": ats_result["ats_score"],
+        "checks": ats_result["checks"],
+        "passed": ats_result["passed"],
+        "total": ats_result["total"],
+        "found_skills": skills_result["found_skills"],
+        "missing_skills": skills_result["missing_skills"],
+        "suggestions": suggestions,
+        "strengths": strengths,
+        "job_match_percentage": job_match["match_percentage"],
+        "matched_skills": job_match["matched_skills"],
+        "missing_job_skills": job_match["missing_skills"],
+        "career_recommendations": career_recommendations
+    }
+    
 # Generate Updated Resume PDF
 @app.post("/generate-resume")
 async def generate_updated_resume(data: dict):

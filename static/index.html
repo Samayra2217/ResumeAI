@@ -238,6 +238,8 @@
 
 </body>
 
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
 <script>
     const resumeInput = document.getElementById("resumeFile");
     const jobDescription = document.getElementById("jobDescription");
@@ -390,8 +392,58 @@ analyzeBtn.addEventListener("click", async function () {
     }
 
     const formData = new FormData();
-    formData.append("resume", resumeInput.files[0]);
-    formData.append("job_description", jobDescription.value);
+    const selectedFile = resumeInput.files[0];
+    let response;
+
+    if (
+       selectedFile.type === "image/jpeg" ||
+       selectedFile.type === "image/png" ||
+       selectedFile.type === "image/jpg"
+    ) {
+       analyzeBtn.textContent = "Reading resume...";
+
+       const ocrResult = await Tesseract.recognize(
+          selectedFile,
+          "eng",
+         {
+             logger: function (message) {
+                if (message.status === "recognizing text") {
+                    analyzeBtn.textContent =
+                        "Reading resume... " +
+                        Math.round(message.progress * 100) + "%";
+                }
+            }
+        }
+    );
+
+    const extractedText = ocrResult.data.text;
+
+    response = await fetch(
+        "https://resumeai-backend-4jr5.onrender.com/analyze-text",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                extracted_text: extractedText,
+                job_description: jobDescription.value
+            })
+        }
+    );
+
+    } else {
+       formData.append("resume", selectedFile);
+       formData.append("job_description", jobDescription.value);
+
+        response = await fetch(
+           "https://resumeai-backend-4jr5.onrender.com/analyze",
+           {
+               method: "POST",
+               body: formData
+           }
+        );
+    }
 
     analyzeBtn.textContent = "Analyzing...";
     analyzeBtn.disabled = true;
